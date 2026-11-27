@@ -11,6 +11,13 @@ public record StoreSettingsResponse(
         String primaryColor,
         String accentColor,
         String logoUrl,
+        String themePreset,
+        String headerBgColor,
+        String headerTextColor,
+        String pageBgColor,
+        String textColor,
+        String footerBgColor,
+        String footerTextColor,
         OffsetDateTime updatedAt
 ) {
     public static StoreSettingsResponse from(StoreSettings entity) {
@@ -23,6 +30,13 @@ public record StoreSettingsResponse(
                 entity.getPrimaryColor() == null ? "#0284c7" : entity.getPrimaryColor(),
                 entity.getAccentColor() == null ? "#059669" : entity.getAccentColor(),
                 entity.getLogoUrl(),
+                entity.getThemePreset() == null ? "ocean-blue" : entity.getThemePreset(),
+                entity.getHeaderBgColor() == null ? "#ffffff" : entity.getHeaderBgColor(),
+                entity.getHeaderTextColor() == null ? "#0284c7" : entity.getHeaderTextColor(),
+                entity.getPageBgColor() == null ? "#f8fafc" : entity.getPageBgColor(),
+                entity.getTextColor() == null ? "#1e293b" : entity.getTextColor(),
+                entity.getFooterBgColor() == null ? "#ffffff" : entity.getFooterBgColor(),
+                entity.getFooterTextColor() == null ? "#94a3b8" : entity.getFooterTextColor(),
                 entity.getUpdatedAt()
         );
     }

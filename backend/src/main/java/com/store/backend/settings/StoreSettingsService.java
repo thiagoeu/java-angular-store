@@ -31,6 +31,13 @@ public class StoreSettingsService {
         settings.setPrimaryColor(request.primaryColor().trim());
         settings.setAccentColor(request.accentColor().trim());
         settings.setLogoUrl(request.logoUrl() == null ? "" : request.logoUrl().trim());
+        settings.setThemePreset(request.themePreset() == null || request.themePreset().isBlank() ? "ocean-blue" : request.themePreset().trim());
+        settings.setHeaderBgColor(request.headerBgColor().trim());
+        settings.setHeaderTextColor(request.headerTextColor().trim());
+        settings.setPageBgColor(request.pageBgColor().trim());
+        settings.setTextColor(request.textColor().trim());
+        settings.setFooterBgColor(request.footerBgColor().trim());
+        settings.setFooterTextColor(request.footerTextColor().trim());
 
         StoreSettings saved = repository.save(settings);
         return StoreSettingsResponse.from(saved);
@@ -46,6 +53,13 @@ public class StoreSettingsService {
         defaults.setPrimaryColor("#0284c7");
         defaults.setAccentColor("#059669");
         defaults.setLogoUrl("");
+        defaults.setThemePreset("ocean-blue");
+        defaults.setHeaderBgColor("#ffffff");
+        defaults.setHeaderTextColor("#0284c7");
+        defaults.setPageBgColor("#f8fafc");
+        defaults.setTextColor("#1e293b");
+        defaults.setFooterBgColor("#ffffff");
+        defaults.setFooterTextColor("#94a3b8");
         return repository.save(defaults);
     }
 }

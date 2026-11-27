@@ -38,6 +38,27 @@ public class StoreSettings {
     @Column(name = "logo_url", length = 500)
     private String logoUrl;
 
+    @Column(name = "theme_preset", nullable = false, length = 30)
+    private String themePreset = "ocean-blue";
+
+    @Column(name = "header_bg_color", nullable = false, length = 9)
+    private String headerBgColor = "#ffffff";
+
+    @Column(name = "header_text_color", nullable = false, length = 9)
+    private String headerTextColor = "#0284c7";
+
+    @Column(name = "page_bg_color", nullable = false, length = 9)
+    private String pageBgColor = "#f8fafc";
+
+    @Column(name = "text_color", nullable = false, length = 9)
+    private String textColor = "#1e293b";
+
+    @Column(name = "footer_bg_color", nullable = false, length = 9)
+    private String footerBgColor = "#ffffff";
+
+    @Column(name = "footer_text_color", nullable = false, length = 9)
+    private String footerTextColor = "#94a3b8";
+
     @Column(name = "updated_at", nullable = false)
     private OffsetDateTime updatedAt;
 
@@ -109,6 +130,62 @@ public class StoreSettings {
 
     public void setLogoUrl(String logoUrl) {
         this.logoUrl = logoUrl;
+    }
+
+    public String getThemePreset() {
+        return themePreset;
+    }
+
+    public void setThemePreset(String themePreset) {
+        this.themePreset = themePreset;
+    }
+
+    public String getHeaderBgColor() {
+        return headerBgColor;
+    }
+
+    public void setHeaderBgColor(String headerBgColor) {
+        this.headerBgColor = headerBgColor;
+    }
+
+    public String getHeaderTextColor() {
+        return headerTextColor;
+    }
+
+    public void setHeaderTextColor(String headerTextColor) {
+        this.headerTextColor = headerTextColor;
+    }
+
+    public String getPageBgColor() {
+        return pageBgColor;
+    }
+
+    public void setPageBgColor(String pageBgColor) {
+        this.pageBgColor = pageBgColor;
+    }
+
+    public String getTextColor() {
+        return textColor;
+    }
+
+    public void setTextColor(String textColor) {
+        this.textColor = textColor;
+    }
+
+    public String getFooterBgColor() {
+        return footerBgColor;
+    }
+
+    public void setFooterBgColor(String footerBgColor) {
+        this.footerBgColor = footerBgColor;
+    }
+
+    public String getFooterTextColor() {
+        return footerTextColor;
+    }
+
+    public void setFooterTextColor(String footerTextColor) {
+        this.footerTextColor = footerTextColor;
     }
 
     public OffsetDateTime getUpdatedAt() {
