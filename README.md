@@ -184,13 +184,12 @@ Se o valor calculado for inferior a `128`, a plataforma chaveia automaticamente 
 
 A arquitetura foi desenhada com **isolamento estrito de ambientes**:
 
-```
-[ Camada de Teste ]                 [ Ambiente de Execução ]        [ Dependência Externa ]
-Testes Unitários de Serviços    ->  Mockito Mocks (JVM)         ->  Nenhuma (0ms de rede)
-Testes de Controladores REST    ->  MockMvc Standalone Setup    ->  Nenhuma (sem servidor real)
-Testes de Integração / Contexto ->  Spring Boot Test Profile   ->  H2 Database (RAM efêmera)
-PostgreSQL Docker (Porta 5432)  ->  Ambiente de Desenvolvimento ->  Totalmente intocado nos testes
-```
+| Camada de Teste | Ambiente de Execução | Dependência Externa |
+| :--- | :--- | :--- |
+| **Testes Unitários de Serviços** | Mockito Mocks (JVM isolada) | Nenhuma (0ms de rede, sem I/O) |
+| **Testes de Controladores REST** | MockMvc Standalone Setup | Nenhuma (sem servidor web real) |
+| **Testes de Integração / Contexto** | Spring Boot Test Profile (`test`) | H2 Database (100% efêmero em RAM) |
+| **Banco PostgreSQL (Porta 5432)** | Ambiente de Desenvolvimento | Totalmente intocado durante os testes |
 
 ### Métricas de Cobertura Consolidadas
 
