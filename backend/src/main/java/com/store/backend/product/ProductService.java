@@ -74,13 +74,11 @@ public class ProductService {
     }
 
     private Product loadProductOrFail(Long id) {
-        return productRepo.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Produto", id));
+        return productRepo.findById(id).orElseThrow(() -> new ResourceNotFoundException("Produto", id));
     }
 
     private Category loadCategoryOrFail(Long categoryId) {
-        return categoryRepo.findById(categoryId)
-                .orElseThrow(() -> new ResourceNotFoundException("Categoria", categoryId));
+        return categoryRepo.findById(categoryId).orElseThrow(() -> new ResourceNotFoundException("Categoria", categoryId));
     }
 
     private void mapRequestToProduct(ProductRequest request, Product product, Category category, String normalizedSku) {

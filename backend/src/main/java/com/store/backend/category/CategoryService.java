@@ -73,7 +73,6 @@ public class CategoryService {
     }
 
     private Category loadCategoryOrFail(Long categoryId) {
-        return categoryRepo.findById(categoryId)
-                .orElseThrow(() -> new ResourceNotFoundException("Categoria", categoryId));
+        return categoryRepo.findById(categoryId).orElseThrow(() -> new ResourceNotFoundException("Categoria", categoryId));
     }
 }
