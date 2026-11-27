@@ -1,0 +1,122 @@
+import { Component, OnInit, inject, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { StoreService } from '../../services/store.service';
+import { Category, Product, StoreSettings } from '../../models/store.models';
+
+@Component({
+  selector: 'app-home',
+  standalone: true,
+  imports: [CommonModule, FormsModule, RouterLink],
+  template: `
+    <div class="storefront">
+      <header class="hero">
+        <h1>{{ settings()?.storeName || 'Loja Virtual' }}</h1>
+        <p>{{ settings()?.description || 'Encontre os melhores produtos para você' }}</p>
+      </header>
+
+      <section class="filters">
+        <input 
+          type="text" 
+          placeholder="Buscar produto por nome..." 
+          [(ngModel)]="searchQuery" 
+          (input)="applyFilters()"
+          class="search-input"
+        />
+
+        <div class="category-chips">
+          <button 
+            [class.active]="selectedCategoryId() === null" 
+            (click)="selectCategory(null)">
+            Todos
+          </button>
+          <button 
+            *ngFor="let cat of categories()" 
+            [class.active]="selectedCategoryId() === cat.id"
+            (click)="selectCategory(cat.id)">
+            {{ cat.name }}
+          </button>
+        </div>
+      </section>
+
+      <section class="catalog-grid" *ngIf="products().length > 0; else noProducts">
+        <div class="product-card" *ngFor="let prod of products()">
+          <div class="image-box">
+            <img [src]="prod.imageUrl || 'https://via.placeholder.com/300x200?text=Sem+Imagem'" [alt]="prod.name" />
+          </div>
+          <div class="card-content">
+            <span class="category-badge">{{ prod.categoryName }}</span>
+            <h3>{{ prod.name }}</h3>
+            <p class="price">{{ settings()?.currencySymbol || 'R$' }} {{ prod.price | number:'1.2-2' }}</p>
+            <p class="stock" [class.out]="prod.stockQuantity <= 0">
+              {{ prod.stockQuantity > 0 ? (prod.stockQuantity + ' em estoque') : 'Esgotado' }}
+            </p>
+            <a [routerLink]="['/products', prod.id]" class="view-btn">Ver Detalhes</a>
+          </div>
+        </div>
+      </section>
+
+      <ng-template #noProducts>
+        <div class="empty-state">
+          <p>Nenhum produto encontrado nesta busca.</p>
+        </div>
+      </ng-template>
+    </div>
+  `,
+  styles: [`
+    .storefront { max-width: 1200px; margin: 0 auto; padding: 1.5rem; font-family: system-ui, sans-serif; }
+    .hero { text-align: center; margin-bottom: 2rem; padding: 2rem; background: #f8fafc; border-radius: 12px; }
+    .hero h1 { margin: 0 0 0.5rem; font-size: 2.2rem; color: #1e293b; }
+    .hero p { margin: 0; color: #64748b; font-size: 1.1rem; }
+    .filters { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+    .search-input { padding: 0.8rem 1rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; width: 100%; box-sizing: border-box; }
+    .category-chips { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .category-chips button { padding: 0.5rem 1rem; border: 1px solid #cbd5e1; border-radius: 20px; background: white; cursor: pointer; font-size: 0.9rem; }
+    .category-chips button.active { background: #0284c7; color: white; border-color: #0284c7; }
+    .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+    .product-card { border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; background: white; display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; }
+    .product-card:hover { transform: translateY(-4px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+    .image-box img { width: 100%; height: 180px; object-fit: cover; }
+    .card-content { padding: 1rem; display: flex; flex-direction: column; flex-grow: 1; }
+    .category-badge { font-size: 0.75rem; color: #0284c7; font-weight: 600; text-transform: uppercase; margin-bottom: 0.25rem; }
+    .card-content h3 { margin: 0 0 0.5rem; font-size: 1.2rem; color: #0f172a; }
+    .price { font-size: 1.3rem; font-weight: bold; color: #059669; margin: 0 0 0.25rem; }
+    .stock { font-size: 0.85rem; color: #64748b; margin: 0 0 1rem; }
+    .stock.out { color: #dc2626; }
+    .view-btn { margin-top: auto; text-align: center; background: #0284c7; color: white; padding: 0.6rem; border-radius: 6px; text-decoration: none; font-weight: 500; }
+    .empty-state { text-align: center; padding: 3rem; color: #64748b; font-size: 1.1rem; }
+  `]
+})
+export class HomeComponent implements OnInit {
+  private readonly storeService = inject(StoreService);
+
+  settings = signal<StoreSettings | null>(null);
+  categories = signal<Category[]>([]);
+  products = signal<Product[]>([]);
+  selectedCategoryId = signal<number | null>(null);
+  searchQuery = '';
+
+  ngOnInit(): void {
+    this.storeService.getSettings().subscribe(s => this.settings.set(s));
+    this.storeService.getCategories().subscribe(c => this.categories.set(c));
+    this.loadProducts();
+  }
+
+  selectCategory(id: number | null): void {
+    this.selectedCategoryId.set(id);
+    this.loadProducts();
+  }
+
+  applyFilters(): void {
+    this.loadProducts();
+  }
+
+  private loadProducts(): void {
+    this.storeService.getProducts({
+      categoryId: this.selectedCategoryId() || undefined,
+      active: true,
+      search: this.searchQuery.trim() || undefined
+    }).subscribe(prods => this.products.set(prods));
+  }
+}
