@@ -42,4 +42,4 @@
 
 ## 9. Verificação de Integração Ponta a Ponta
 
-- [ ] 9.1 Executar PostgreSQL via Docker Compose, backend Spring Boot e frontend Angular em conjunto, validar o fluxo completo (editar nome/moeda da loja, cadastrar categoria, cadastrar produto com atributos customizados, filtrar na vitrine, abrir detalhes e editar/remover registros) e confirmar que todas as suítes de testes (`./mvnw test` e `npm test`) passam
+- [x] 9.1 Executar PostgreSQL via Docker Compose, backend Spring Boot e frontend Angular em conjunto, validar o fluxo completo (editar nome/moeda da loja, cadastrar categoria, cadastrar produto com atributos customizados, filtrar na vitrine, abrir detalhes e editar/remover registros) e confirmar que todas as suítes de testes (`./mvnw test` e `npm test`) passam
