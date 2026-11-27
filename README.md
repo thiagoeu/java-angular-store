@@ -8,9 +8,15 @@ Projeto de estudo gradual de uma loja web generica e adaptavel a diferentes segm
 .
 ├── backend/              # API REST em Spring Boot (Java 21, JPA, Flyway, PostgreSQL)
 ├── frontend/             # Aplicacao web em Angular (standalone components, proxy /api)
+├── docs/                 # Documentacao tecnica e guia de fundamentos para estudo
 ├── docker-compose.yml    # Servico PostgreSQL 16 para desenvolvimento local
 └── openspec/             # Especificacoes e planejamento incremental das mudancas
 ```
+
+## Material de Estudo
+
+Para entender a fundo como a stack funciona comparada ao ecossistema Node.js, TypeScript e React, consulte o guia detalhado em:
+- [Guia de Fundamentos Java & Spring Boot](docs/fundamentos-java-spring-angular.md)
 
 ## Pre-requisitos
 

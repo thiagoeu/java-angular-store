@@ -5,6 +5,9 @@ Thumbs.db
 .vscode/
 *.iml
 
+# Documentacao e anotacoes locais
+docs/
+
 # Backend (Maven / Java)
 backend/target/
 backend/.mvn/wrapper/maven-wrapper.jar
