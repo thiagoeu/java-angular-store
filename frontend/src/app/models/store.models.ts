@@ -4,6 +4,9 @@ export interface StoreSettings {
   description: string;
   currencyCode: string;
   currencySymbol: string;
+  primaryColor: string;
+  accentColor: string;
+  logoUrl?: string;
   updatedAt: string;
 }
 
