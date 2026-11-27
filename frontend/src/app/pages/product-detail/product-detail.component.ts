@@ -2,6 +2,7 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { StoreService } from '../../services/store.service';
+import { SeoService } from '../../services/seo.service';
 import { Product, StoreSettings } from '../../models/store.models';
 
 @Component({
@@ -54,15 +55,15 @@ import { Product, StoreSettings } from '../../models/store.models';
   `,
   styles: [`
     .detail-container { max-width: 1000px; margin: 0 auto; padding: 2rem 1.5rem; font-family: system-ui, sans-serif; }
-    .back-link { display: inline-block; margin-bottom: 1.5rem; color: #0284c7; text-decoration: none; font-weight: 500; }
+    .back-link { display: inline-block; margin-bottom: 1.5rem; color: var(--primary, #0284c7); text-decoration: none; font-weight: 500; }
     .product-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 2rem; }
     @media (max-width: 768px) { .product-layout { grid-template-columns: 1fr; } }
     .image-area img { width: 100%; border-radius: 8px; object-fit: cover; max-height: 420px; }
-    .category-name { font-size: 0.85rem; color: #0284c7; text-transform: uppercase; font-weight: 600; }
+    .category-name { font-size: 0.85rem; color: var(--primary, #0284c7); text-transform: uppercase; font-weight: 600; }
     h1 { margin: 0.3rem 0; font-size: 2rem; color: #0f172a; }
     .sku { color: #64748b; font-size: 0.9rem; margin-bottom: 1rem; }
-    .price { font-size: 2rem; font-weight: bold; color: #059669; margin-bottom: 0.5rem; }
-    .stock-status { font-size: 0.95rem; color: #0284c7; font-weight: 500; margin-bottom: 1.5rem; }
+    .price { font-size: 2rem; font-weight: bold; color: var(--accent, #059669); margin-bottom: 0.5rem; }
+    .stock-status { font-size: 0.95rem; color: var(--primary, #0284c7); font-weight: 500; margin-bottom: 1.5rem; }
     .stock-status.out { color: #dc2626; }
     .description-section h3, .attributes-section h3 { margin: 1rem 0 0.5rem; font-size: 1.1rem; color: #1e293b; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.3rem; }
     .attribute-list { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem; }
@@ -75,6 +76,7 @@ import { Product, StoreSettings } from '../../models/store.models';
 export class ProductDetailComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly storeService = inject(StoreService);
+  private readonly seoService = inject(SeoService);
 
   product = signal<Product | null>(null);
   settings = signal<StoreSettings | null>(null);
@@ -83,7 +85,15 @@ export class ProductDetailComponent implements OnInit {
     const id = Number(this.route.snapshot.paramMap.get('id'));
     this.storeService.getSettings().subscribe(s => this.settings.set(s));
     this.storeService.getProductById(id).subscribe({
-      next: p => this.product.set(p),
+      next: p => {
+        this.product.set(p);
+        const storeTitle = this.settings()?.storeName ? ` | ${this.settings()?.storeName}` : '';
+        this.seoService.updatePageMeta({
+          title: `${p.name}${storeTitle}`,
+          description: p.description,
+          imageUrl: p.imageUrl
+        });
+      },
       error: () => this.product.set(null)
     });
   }

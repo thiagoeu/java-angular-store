@@ -1,9 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { provideHttpClient } from '@angular/common/http';
 import { of } from 'rxjs';
 import { App } from './app';
 import { StoreService } from './services/store.service';
+import { SeoService } from './services/seo.service';
 
 describe('App', () => {
   const fakeStoreService = {
@@ -13,6 +13,9 @@ describe('App', () => {
       description: 'Desc',
       currencyCode: 'BRL',
       currencySymbol: 'R$',
+      primaryColor: '#0284c7',
+      accentColor: '#059669',
+      logoUrl: '',
       updatedAt: ''
     })
   };
@@ -22,7 +25,8 @@ describe('App', () => {
       imports: [App],
       providers: [
         provideRouter([]),
-        { provide: StoreService, useValue: fakeStoreService }
+        { provide: StoreService, useValue: fakeStoreService },
+        SeoService
       ]
     }).compileComponents();
   });
