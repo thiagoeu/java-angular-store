@@ -6,6 +6,20 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class StoreSettingsService {
 
+    public static final String DEFAULT_STORE_NAME = "Minha Loja";
+    public static final String DEFAULT_DESCRIPTION = "Catalogo online adaptavel para qualquer segmento de negocio.";
+    public static final String DEFAULT_CURRENCY_CODE = "BRL";
+    public static final String DEFAULT_CURRENCY_SYMBOL = "R$";
+    public static final String DEFAULT_PRIMARY_COLOR = "#0284c7";
+    public static final String DEFAULT_ACCENT_COLOR = "#059669";
+    public static final String DEFAULT_THEME_PRESET = "ocean-blue";
+    public static final String DEFAULT_HEADER_BG_COLOR = "#ffffff";
+    public static final String DEFAULT_HEADER_TEXT_COLOR = "#0284c7";
+    public static final String DEFAULT_PAGE_BG_COLOR = "#f8fafc";
+    public static final String DEFAULT_TEXT_COLOR = "#1e293b";
+    public static final String DEFAULT_FOOTER_BG_COLOR = "#ffffff";
+    public static final String DEFAULT_FOOTER_TEXT_COLOR = "#94a3b8";
+
     private final StoreSettingsRepository repository;
 
     public StoreSettingsService(StoreSettingsRepository repository) {
@@ -31,7 +45,7 @@ public class StoreSettingsService {
         settings.setPrimaryColor(request.primaryColor().trim());
         settings.setAccentColor(request.accentColor().trim());
         settings.setLogoUrl(request.logoUrl() == null ? "" : request.logoUrl().trim());
-        settings.setThemePreset(request.themePreset() == null || request.themePreset().isBlank() ? "ocean-blue" : request.themePreset().trim());
+        settings.setThemePreset(request.themePreset() == null || request.themePreset().isBlank() ? DEFAULT_THEME_PRESET : request.themePreset().trim());
         settings.setHeaderBgColor(request.headerBgColor().trim());
         settings.setHeaderTextColor(request.headerTextColor().trim());
         settings.setPageBgColor(request.pageBgColor().trim());
@@ -46,20 +60,20 @@ public class StoreSettingsService {
     private StoreSettings createDefaultSettings() {
         StoreSettings defaults = new StoreSettings();
         defaults.setId(StoreSettings.DEFAULT_ID);
-        defaults.setStoreName("Minha Loja");
-        defaults.setDescription("Catalogo online adaptavel para qualquer segmento de negocio.");
-        defaults.setCurrencyCode("BRL");
-        defaults.setCurrencySymbol("R$");
-        defaults.setPrimaryColor("#0284c7");
-        defaults.setAccentColor("#059669");
+        defaults.setStoreName(DEFAULT_STORE_NAME);
+        defaults.setDescription(DEFAULT_DESCRIPTION);
+        defaults.setCurrencyCode(DEFAULT_CURRENCY_CODE);
+        defaults.setCurrencySymbol(DEFAULT_CURRENCY_SYMBOL);
+        defaults.setPrimaryColor(DEFAULT_PRIMARY_COLOR);
+        defaults.setAccentColor(DEFAULT_ACCENT_COLOR);
         defaults.setLogoUrl("");
-        defaults.setThemePreset("ocean-blue");
-        defaults.setHeaderBgColor("#ffffff");
-        defaults.setHeaderTextColor("#0284c7");
-        defaults.setPageBgColor("#f8fafc");
-        defaults.setTextColor("#1e293b");
-        defaults.setFooterBgColor("#ffffff");
-        defaults.setFooterTextColor("#94a3b8");
+        defaults.setThemePreset(DEFAULT_THEME_PRESET);
+        defaults.setHeaderBgColor(DEFAULT_HEADER_BG_COLOR);
+        defaults.setHeaderTextColor(DEFAULT_HEADER_TEXT_COLOR);
+        defaults.setPageBgColor(DEFAULT_PAGE_BG_COLOR);
+        defaults.setTextColor(DEFAULT_TEXT_COLOR);
+        defaults.setFooterBgColor(DEFAULT_FOOTER_BG_COLOR);
+        defaults.setFooterTextColor(DEFAULT_FOOTER_TEXT_COLOR);
         return repository.save(defaults);
     }
 }

@@ -1,1 +1,25 @@
-<router-outlet></router-outlet>
+<div class="app-shell">
+  <nav class="navbar">
+    <div class="nav-container">
+      <a routerLink="/" class="logo">
+        <img *ngIf="settings()?.logoUrl; else defaultLogo" [src]="settings()?.logoUrl" [alt]="settings()?.storeName" class="logo-img" />
+        <ng-template #defaultLogo>
+          <span class="logo-icon">🛍️</span>
+        </ng-template>
+        <span class="logo-text">{{ settings()?.storeName || texts.nav.defaultStoreName }}</span>
+      </a>
+      <div class="nav-links">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">{{ texts.nav.showcase }}</a>
+        <a routerLink="/admin" routerLinkActive="active">{{ texts.nav.admin }}</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 {{ settings()?.storeName || texts.nav.defaultStoreName }} — {{ texts.footer.copyrightSuffix }}</p>
+  </footer>
+</div>

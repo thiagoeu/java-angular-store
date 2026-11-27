@@ -1,0 +1,53 @@
+<div class="storefront">
+  <header class="hero">
+    <h1>{{ settings()?.storeName || texts.storefront.defaultTitle }}</h1>
+    <p>{{ settings()?.description || texts.storefront.defaultDescription }}</p>
+  </header>
+
+  <section class="filters">
+    <input 
+      type="text" 
+      [placeholder]="texts.storefront.searchPlaceholder" 
+      [(ngModel)]="searchQuery" 
+      (input)="applyFilters()"
+      class="search-input"
+    />
+
+    <div class="category-chips">
+      <button 
+        [class.active]="selectedCategoryId() === null" 
+        (click)="selectCategory(null)">
+        {{ texts.storefront.allCategories }}
+      </button>
+      <button 
+        *ngFor="let cat of categories()" 
+        [class.active]="selectedCategoryId() === cat.id"
+        (click)="selectCategory(cat.id)">
+        {{ cat.name }}
+      </button>
+    </div>
+  </section>
+
+  <section class="catalog-grid" *ngIf="products().length > 0; else noProducts">
+    <div class="product-card" *ngFor="let prod of products()">
+      <div class="image-box">
+        <img [src]="prod.imageUrl || 'https://via.placeholder.com/300x200?text=Sem+Imagem'" [alt]="prod.name" />
+      </div>
+      <div class="card-content">
+        <span class="category-badge">{{ prod.categoryName }}</span>
+        <h3>{{ prod.name }}</h3>
+        <p class="price">{{ settings()?.currencySymbol || 'R$' }} {{ prod.price | number:'1.2-2' }}</p>
+        <p class="stock" [class.out]="prod.stockQuantity <= 0">
+          {{ prod.stockQuantity > 0 ? (prod.stockQuantity + ' ' + texts.storefront.inStockSuffix) : texts.storefront.outOfStock }}
+        </p>
+        <a [routerLink]="['/products', prod.id]" class="view-btn">{{ texts.storefront.viewDetails }}</a>
+      </div>
+    </div>
+  </section>
+
+  <ng-template #noProducts>
+    <div class="empty-state">
+      <p>{{ texts.storefront.emptySearch }}</p>
+    </div>
+  </ng-template>
+</div>
