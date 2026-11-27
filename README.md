@@ -67,31 +67,31 @@ A plataforma foi construída seguindo as melhores práticas corporativas de enge
 
 ```mermaid
 graph TD
-    Client["Browser / SPA Client"] -->|HTTP / JSON (Proxy :4200)| App["Angular 21 Frontend"]
-    
-    subgraph Frontend ["Frontend Layer (Angular 21 Standalone)"]
-        App --> StoreSvc["StoreService (HttpClient)"]
-        App --> ThemeSvc["ThemeService (CSS Engine)"]
-        App --> HomeComp["HomeComponent (Catálogo)"]
-        App --> DetailComp["ProductDetailComponent"]
-        App --> AdminComp["AdminComponent (Gestão)"]
+    Client["Browser / SPA Client"] -->|HTTP REST| App["Angular 21 SPA (:4200)"]
+
+    App --> HomeComp["HomeComponent (Vitrine & Busca)"]
+    App --> DetailComp["ProductDetailComponent"]
+    App --> AdminComp["AdminComponent (Painel Gestao)"]
+    App --> ThemeSvc["ThemeService (Motor de CSS)"]
+    App --> StoreSvc["StoreService (HttpClient)"]
+
+    StoreSvc -->|JSON REST API| API["Spring Boot 3.4 API (:8080)"]
+
+    API --> Controllers["REST Controllers"]
+    Controllers --> Services["Domain Services"]
+    Services --> Repos["Spring Data JPA Repositories"]
+
+    subgraph Storage ["Camada de Persistencia"]
+        DB[("PostgreSQL 16 (Porta 5432)")]
+        Flyway["Flyway (Migracoes V1 a V4)"]
     end
 
-    StoreSvc -->|REST / JSON :8080/api/v1| API["Spring Boot 3.4 REST API"]
+    Repos --> DB
+    Flyway --> DB
 
-    subgraph Backend ["Backend Layer (Java 21 / Spring Boot)"]
-        API --> Handlers["GlobalExceptionHandler (RFC 7807)"]
-        API --> Controllers["REST Controllers (Category, Product, Settings)"]
-        Controllers --> Services["Domain Services"]
-        Services --> Repos["Spring Data JPA Repositories"]
-    end
-
-    Repos -->|JDBC / HikariPool| DB[(PostgreSQL 16 Engine)]
-    Flyway["Flyway Migrations (v1..v4)"] -->|Schema Versioning| DB
-
-    subgraph TestEnv ["Test Environment (Hermetic Isolation)"]
-        MockTests["Unit Tests (Mockito Mocks)"] -.->|In-Memory| Services
-        IntTests["Integration Tests (@ActiveProfiles)"] -.->|RAM Only| H2DB[(H2 In-Memory Database)]
+    subgraph TestEnvironment ["Isolamento Hermetico de Testes"]
+        UnitTests["Testes Unitarios (Mockito)"] -.->|0ms Rede / RAM| Services
+        IntTests["Testes de Integracao"] -.->|RAM Efemera| H2DB[("H2 Database (Em Memoria)")]
     end
 ```
 
