@@ -1,0 +1,3 @@
+ALTER TABLE store_settings ADD COLUMN primary_color VARCHAR(9) NOT NULL DEFAULT '#0284c7';
+ALTER TABLE store_settings ADD COLUMN accent_color VARCHAR(9) NOT NULL DEFAULT '#059669';
+ALTER TABLE store_settings ADD COLUMN logo_url VARCHAR(500);

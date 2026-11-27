@@ -28,6 +28,9 @@ public class StoreSettingsService {
         settings.setDescription(request.description() == null ? "" : request.description().trim());
         settings.setCurrencyCode(request.currencyCode().trim().toUpperCase());
         settings.setCurrencySymbol(request.currencySymbol().trim());
+        settings.setPrimaryColor(request.primaryColor().trim());
+        settings.setAccentColor(request.accentColor().trim());
+        settings.setLogoUrl(request.logoUrl() == null ? "" : request.logoUrl().trim());
 
         StoreSettings saved = repository.save(settings);
         return StoreSettingsResponse.from(saved);
@@ -40,6 +43,9 @@ public class StoreSettingsService {
         defaults.setDescription("Catalogo online adaptavel para qualquer segmento de negocio.");
         defaults.setCurrencyCode("BRL");
         defaults.setCurrencySymbol("R$");
+        defaults.setPrimaryColor("#0284c7");
+        defaults.setAccentColor("#059669");
+        defaults.setLogoUrl("");
         return repository.save(defaults);
     }
 }

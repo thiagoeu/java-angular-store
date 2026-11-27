@@ -18,6 +18,17 @@ public record StoreSettingsRequest(
 
         @NotBlank(message = "Simbolo da moeda e obrigatorio.")
         @Size(max = 10, message = "Simbolo da moeda deve ter no maximo 10 caracteres.")
-        String currencySymbol
+        String currencySymbol,
+
+        @NotBlank(message = "Cor primaria e obrigatoria.")
+        @Pattern(regexp = "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$", message = "Cor primaria deve estar no formato hexadecimal (ex.: #0284c7).")
+        String primaryColor,
+
+        @NotBlank(message = "Cor de destaque e obrigatoria.")
+        @Pattern(regexp = "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$", message = "Cor de destaque deve estar no formato hexadecimal (ex.: #059669).")
+        String accentColor,
+
+        @Size(max = 500, message = "URL do logotipo deve ter no maximo 500 caracteres.")
+        String logoUrl
 ) {
 }

@@ -29,6 +29,15 @@ public class StoreSettings {
     @Column(name = "currency_symbol", nullable = false, length = 10)
     private String currencySymbol;
 
+    @Column(name = "primary_color", nullable = false, length = 9)
+    private String primaryColor = "#0284c7";
+
+    @Column(name = "accent_color", nullable = false, length = 9)
+    private String accentColor = "#059669";
+
+    @Column(name = "logo_url", length = 500)
+    private String logoUrl;
+
     @Column(name = "updated_at", nullable = false)
     private OffsetDateTime updatedAt;
 
@@ -76,6 +85,30 @@ public class StoreSettings {
 
     public void setCurrencySymbol(String currencySymbol) {
         this.currencySymbol = currencySymbol;
+    }
+
+    public String getPrimaryColor() {
+        return primaryColor;
+    }
+
+    public void setPrimaryColor(String primaryColor) {
+        this.primaryColor = primaryColor;
+    }
+
+    public String getAccentColor() {
+        return accentColor;
+    }
+
+    public void setAccentColor(String accentColor) {
+        this.accentColor = accentColor;
+    }
+
+    public String getLogoUrl() {
+        return logoUrl;
+    }
+
+    public void setLogoUrl(String logoUrl) {
+        this.logoUrl = logoUrl;
     }
 
     public OffsetDateTime getUpdatedAt() {
