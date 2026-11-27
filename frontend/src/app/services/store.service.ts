@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { StoreSettings, Category, Product } from '../models/store.models';
+import { StoreSettings, StoreSettingsRequest, Category, Product } from '../models/store.models';
 
 @Injectable({ providedIn: 'root' })
 export class StoreService {
@@ -12,7 +12,7 @@ export class StoreService {
     return this.http.get<StoreSettings>(`${this.baseUrl}/store-settings`);
   }
 
-  updateSettings(data: Partial<StoreSettings>): Observable<StoreSettings> {
+  updateSettings(data: Partial<StoreSettings> | StoreSettingsRequest): Observable<StoreSettings> {
     return this.http.put<StoreSettings>(`${this.baseUrl}/store-settings`, data);
   }
 
@@ -38,6 +38,14 @@ export class StoreService {
     if (params?.active !== undefined) query['active'] = String(params.active);
     if (params?.search) query['search'] = params.search;
     return this.http.get<Product[]>(`${this.baseUrl}/products`, { params: query });
+  }
+
+  getActiveProducts(): Observable<Product[]> {
+    return this.getProducts({ active: true });
+  }
+
+  getAllProducts(): Observable<Product[]> {
+    return this.getProducts();
   }
 
   getProductById(id: number): Observable<Product> {
